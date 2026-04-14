@@ -1,0 +1,29 @@
+server:
+  port: 1213
+
+spring:
+  ai:
+    ollama:
+      # ollama 服务地址
+      base-url: http://localhost:11434
+      chat:
+        options:
+          # 使用的模型，需提前 pull 下载
+          model: qwen3.5:0.8b
+          temperature: 0.7
+          # 保持模型在内存中的时间（-1m 表示永久保持，避免重复加载）
+          keep-alive: -1m
+    openai:
+        api-key: ${MY_ALIYUN_APIKEY}
+        base-url: https://dashscope.aliyuncs.com/compatible-mode
+        chat:
+          options:
+#            model: qwen3.5-flash
+            model: glm-5
+            temperature: 0.7
+            max-tokens: 1024
+
+# 自定义配置 - 天行数据 API
+tianxing:
+#  api-key: ${MY_TIANXING_API_KEY:24abcac115d9b62521403d415f79818e}
+  api-key: ${MY_TIANXING_API_KEY}
